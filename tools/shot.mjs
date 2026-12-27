@@ -1,0 +1,4 @@
+// 使い方: import {page,save} …  ヘッドレスChromeを立ち上げる共通部分
+import { chromium } from 'playwright-core'; import fs from 'fs';
+export async function open(file, w = 1280, h = 720, init) { const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--autoplay-policy=no-user-gesture-required', '--allow-file-access-from-files'] }); const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(); p.on('console', m => { if (/error|warn/.test(m.type())) console.log('[' + m.type() + ']', m.text().slice(0, 900)) }); p.on('pageerror', e => console.log('[pageerror]', e.stack.slice(0, 900))); if (init) await p.addInitScript(init); await p.goto('file://' + file); return { b, c, p }; }
+export const save = (f, d) => fs.writeFileSync(f, Buffer.from(d.split(',')[1], 'base64'));

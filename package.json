@@ -1,0 +1,26 @@
+{
+  "name": "gourin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "轟輪 GOURIN — 改造車両の1対1対戦ローグライク（ブラウザゲーム）",
+  "scripts": {
+    "build": "node build.mjs",
+    "font": "python tools/bake_font.py"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "peerjs": "^1.5.5",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource/dotgothic16": "6.0.0",
+    "@fontsource/press-start-2p": "6.0.0",
+    "@fontsource/reggae-one": "6.0.0",
+    "@vp-tw/cjk-web-fonts-fusion-pixel-font": "0.0.1",
+    "esbuild": "^0.28.2",
+    "peer": "^1.0.2",
+    "playwright-core": "^1.66.1",
+    "ws": "^8.23.4"
+  }
+}

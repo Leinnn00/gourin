@@ -1,0 +1,4 @@
+import * as T from 'three';import {View,U} from '../src/gfx/render.js';import {CarMesh} from '../src/gfx/carmesh.js';import {City} from '../src/gfx/city.js';
+const v=new View(document.getElementById('c'));v.resize(1280,720,1);const c=new City(v.scene,v.R);window.v=v;window.city=c;let ms=[];
+window.shot=(cars,o={})=>{for(const m of ms)v.scene.remove(m.root);ms=cars.map(([k,p,x,z,ry,y],i)=>{const m=new CarMesh(k,p||{},.3+i*.1);m.root.position.set(x,y||0,z);m.root.rotation.y=ry;v.scene.add(m.root);return m});
+ c.t=o.t||0;c.update(0);U.uTime.value=o.t||0;v.cam.fov=o.fov||58;v.cam.updateProjectionMatrix();v.cam.position.set(...(o.cam||[9,6,12]));v.cam.lookAt(...(o.at||[0,1,0]));v.focus.set(...(o.at||[0,1,0]));v.render();return document.getElementById('c').toDataURL('image/png')};window.ready=1;
